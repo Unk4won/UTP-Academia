@@ -7,17 +7,17 @@
 
 /*1. VARIABLES DE COLOR Y DISEÑO*/
 :root {
-  --rojo: #cc0000;          /* Rojo UTP */
-  --rojo-oscuro: #990000;   /* Rojo oscuro para hover */
+  --rojo: #cc0000; /* Rojo UTP */
+  --rojo-oscuro: #990000; /* Rojo oscuro para hover */
   --negro: #000000;
   --blanco: #ffffff;
   --gris-claro: #f5f5f5;
   --gris-borde: #d9d9d9;
   --gris-texto: #333333;
   --gris-suave: #707070;
-  --error: #b91c1c;                           /* mensajes de validación */
+  --error: #b91c1c; /* mensajes de validación */
   --exito: #16a34a;
-  --radio: 10px;                              /* bordes redondeados */
+  --radio: 10px; /* bordes redondeados */
   --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.06);
   --sombra-fuerte: 0 12px 24px rgba(0, 0, 0, 0.14);
   --transicion: 0.3s ease;
@@ -41,7 +41,10 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: "Poppins", Arial, sans-serif;
   font-weight: 700;
   line-height: 1.25;
@@ -76,21 +79,36 @@ img {
 
 /* Aparición simple del fondo oscuro del modal */
 @keyframes aparecerFondo {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Latido del botón principal */
 @keyframes pulso {
-  0%   { box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.55); }
-  70%  { box-shadow: 0 0 0 14px rgba(204, 0, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(204, 0, 0, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(204, 0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
+  }
 }
 
 /* Flotación suave de la imagen principal */
 @keyframes flotar {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /*4. ENCABEZADO Y MENU DE NAVEGACION (FLEXBOX)*/
@@ -132,7 +150,9 @@ img {
   justify-content: center;
   font-size: 1.6rem;
   border-radius: 3px;
-  transition: transform var(--transicion), background-color var(--transicion);
+  transition:
+    transform var(--transicion),
+    background-color var(--transicion);
 }
 
 /* Transform: las cajitas del logo suben una por una al pasar el mouse */
@@ -140,8 +160,12 @@ img {
   transform: translateY(-4px);
   background-color: var(--rojo);
 }
-.logo:hover .logo-caja:nth-child(2) { transition-delay: 0.05s; }
-.logo:hover .logo-caja:nth-child(3) { transition-delay: 0.1s; }
+.logo:hover .logo-caja:nth-child(2) {
+  transition-delay: 0.05s;
+}
+.logo:hover .logo-caja:nth-child(3) {
+  transition-delay: 0.1s;
+}
 
 .logo-mas {
   color: var(--rojo);
@@ -171,7 +195,10 @@ img {
   font-weight: 600;
   color: var(--negro);
   border-radius: 5px;
-  transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    transform var(--transicion);
 }
 
 .menu a:hover {
@@ -205,7 +232,10 @@ img {
   height: 3px;
   background-color: var(--negro);
   border-radius: 2px;
-  transition: transform var(--transicion), opacity var(--transicion), background-color var(--transicion);
+  transition:
+    transform var(--transicion),
+    opacity var(--transicion),
+    background-color var(--transicion);
 }
 
 .boton-menu:hover,
@@ -219,9 +249,15 @@ img {
 }
 
 /* Transform: las 3 barras se convierten en una X al abrir el menú */
-.boton-menu.activo span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.boton-menu.activo span:nth-child(2) { opacity: 0; }
-.boton-menu.activo span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.boton-menu.activo span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.boton-menu.activo span:nth-child(2) {
+  opacity: 0;
+}
+.boton-menu.activo span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
 
 /*5. BANNER INTERIOR*/
 .banner-interior {
@@ -246,7 +282,11 @@ img {
 /*6. SECCION PRINCIPAL de la pag. index.html (GRID)*/
 .hero {
   padding: 60px 24px;
-  background: linear-gradient(135deg, rgba(204,0,0,0.06) 0%, var(--blanco) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(204, 0, 0, 0.06) 0%,
+    var(--blanco) 100%
+  );
   border-bottom: 1px solid var(--gris-borde);
 }
 
@@ -308,7 +348,7 @@ img {
   display: block;
   width: 100%;
   border-radius: var(--radio);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   animation: flotar 6s ease-in-out infinite;
 }
 
@@ -322,7 +362,10 @@ img {
   cursor: pointer;
   font-size: 1rem;
   font-family: "Open Sans", sans-serif;
-  transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    transform var(--transicion);
 }
 
 .boton:disabled {
@@ -415,17 +458,26 @@ img {
   border-radius: var(--radio);
   padding: 28px 24px;
   text-align: center;
-  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+  transition:
+    transform var(--transicion),
+    box-shadow var(--transicion),
+    border-color var(--transicion);
   animation: aparecer 0.7s ease both;
 }
 
-.tarjeta-caracteristica:nth-child(2) { animation-delay: 0.1s; }
-.tarjeta-caracteristica:nth-child(3) { animation-delay: 0.2s; }
-.tarjeta-caracteristica:nth-child(4) { animation-delay: 0.3s; }
+.tarjeta-caracteristica:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.tarjeta-caracteristica:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.tarjeta-caracteristica:nth-child(4) {
+  animation-delay: 0.3s;
+}
 
 .tarjeta-caracteristica:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
   border-color: var(--rojo);
 }
 
@@ -482,7 +534,7 @@ img {
   background-color: var(--negro);
   border-radius: var(--radio);
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .caja-video video {
@@ -558,14 +610,20 @@ img {
   border: 1px solid var(--gris-borde);
   border-radius: var(--radio);
   overflow: hidden;
-  transition: transform var(--transicion), box-shadow var(--transicion);
+  transition:
+    transform var(--transicion),
+    box-shadow var(--transicion);
   display: flex;
   flex-direction: column;
   animation: aparecer 0.6s ease both;
 }
 
-.tarjeta-curso:nth-child(2) { animation-delay: 0.1s; }
-.tarjeta-curso:nth-child(3) { animation-delay: 0.2s; }
+.tarjeta-curso:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.tarjeta-curso:nth-child(3) {
+  animation-delay: 0.2s;
+}
 
 .tarjeta-curso:hover {
   transform: translateY(-6px);
@@ -729,7 +787,9 @@ img {
   border-left: 4px solid var(--rojo);
   border-radius: 8px;
   padding: 24px;
-  transition: transform var(--transicion), box-shadow var(--transicion);
+  transition:
+    transform var(--transicion),
+    box-shadow var(--transicion);
   animation: aparecer 0.7s ease both;
 }
 
@@ -861,7 +921,8 @@ img {
   margin-bottom: 4px;
 }
 
-.item-info p, .item-info a {
+.item-info p,
+.item-info a {
   font-size: 0.95rem;
   color: var(--gris-suave);
 }
@@ -893,13 +954,16 @@ img {
   font-size: 0.95rem;
   color: var(--gris-texto);
   background-color: var(--blanco);
-  transition: border-color var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion),
+    background-color var(--transicion);
 }
 
 .campo:focus {
   outline: none;
   border-color: var(--rojo);
-  box-shadow: 0 0 0 3px rgba(204,0,0,0.12);
+  box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.12);
 }
 
 textarea.campo {
@@ -918,7 +982,9 @@ textarea.campo {
   font-size: 1rem;
   font-family: "Open Sans", sans-serif;
   cursor: pointer;
-  transition: background-color var(--transicion), transform var(--transicion);
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion);
 }
 
 .boton-enviar:hover {
@@ -1075,7 +1141,7 @@ textarea.campo {
 }
 
 .tabla-academica tbody tr:hover {
-  background-color: rgba(204,0,0,0.08);
+  background-color: rgba(204, 0, 0, 0.08);
 }
 
 .codigo {
@@ -1142,7 +1208,9 @@ textarea.campo {
   display: inline-block;
   color: #cccccc;
   font-size: 0.95rem;
-  transition: color var(--transicion), transform var(--transicion);
+  transition:
+    color var(--transicion),
+    transform var(--transicion);
 }
 
 /* Transform: el enlace del pie se desplaza a la derecha */
@@ -1216,7 +1284,9 @@ textarea.campo {
 #barraFortaleza {
   width: 0;
   height: 100%;
-  transition: width var(--transicion), background-color var(--transicion);
+  transition:
+    width var(--transicion),
+    background-color var(--transicion);
 }
 
 /*21. LISTA DE INSCRIPCIONES DE LA SESION (registro.html)*/
@@ -1315,7 +1385,9 @@ textarea.campo {
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--transicion), transform var(--transicion);
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion);
 }
 
 .modal-cerrar:hover {
@@ -1523,5 +1595,204 @@ textarea.campo {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*24. CRUD DE INSCRIPCIONES de la pag. registro.html (se activa con js/script.js)*/
+.acciones-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.acciones-registro {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.boton-accion {
+  padding: 4px 12px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 6px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gris-texto);
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    border-color var(--transicion);
+}
+
+.boton-accion:hover {
+  background-color: var(--negro);
+  border-color: var(--negro);
+  color: var(--blanco);
+}
+
+.boton-accion-peligro {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.boton-accion-peligro:hover {
+  background-color: var(--error);
+  border-color: var(--error);
+}
+
+/* Aviso del modo edición: JS le agrega la clase "visible" */
+.aviso-edicion {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background-color: #fef3c7;
+  color: #92400e;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.aviso-edicion.visible {
+  display: flex;
+  animation: aparecer 0.4s ease both;
+}
+
+/*25. RESUMEN DE INSCRIPCIONES de la pag. tabla.html (datos de localStorage)*/
+.resumen {
+  padding: 60px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.resumen .titulo-seccion {
+  margin-bottom: 12px;
+}
+
+.resumen-intro {
+  max-width: 700px;
+  margin: 0 auto 32px;
+  text-align: center;
+  color: var(--gris-suave);
+}
+
+.resumen .lista-vacia {
+  text-align: center;
+}
+
+/* Grid: indicadores (KPI) en columnas automáticas */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-left: 4px solid var(--rojo);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+}
+
+.kpi-valor {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--rojo);
+  overflow-wrap: anywhere;
+}
+
+.kpi-etiqueta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gris-suave);
+}
+
+/* Gráfico de barras: JS fija el ancho de cada .barra-relleno con style.width */
+.grafico-barras {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  list-style: none;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+}
+
+.barra-fila {
+  display: grid;
+  grid-template-columns: 190px 1fr 40px;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+}
+
+.barra-etiqueta {
+  font-weight: 600;
+  color: var(--negro);
+}
+
+.barra-pista {
+  height: 14px;
+  background-color: var(--gris-claro);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rojo), var(--rojo-oscuro));
+  border-radius: 7px;
+  transition: width 0.6s ease;
+}
+
+.barra-valor {
+  font-weight: 700;
+  text-align: right;
+  color: var(--rojo);
+}
+
+@media (max-width: 768px) {
+  .resumen {
+    padding: 40px 18px;
+  }
+
+  /* El nombre del curso y su cantidad quedan arriba y la barra ocupa todo el ancho debajo */
+  .barra-fila {
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+  }
+
+  .barra-etiqueta {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .barra-valor {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .barra-pista {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
