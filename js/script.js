@@ -101,7 +101,8 @@ if (botonSaludo && saludo) {
       momento = "Buenas noches";
     }
 
-    saludo.textContent = momento + ", " + nombre + ". Bienvenido a UTP Academia.";
+    saludo.textContent =
+      momento + ", " + nombre + ". Bienvenido a UTP Academia.";
     saludo.classList.add("visible");
   };
 }
@@ -121,7 +122,8 @@ botonesFiltro.forEach(function (boton) {
     // Muestra u oculta cada tarjeta según su categoría
     const categoria = boton.dataset.categoria;
     tarjetasCurso.forEach(function (tarjeta) {
-      const coincide = categoria === "todos" || tarjeta.dataset.categoria === categoria;
+      const coincide =
+        categoria === "todos" || tarjeta.dataset.categoria === categoria;
       tarjeta.classList.toggle("oculta", !coincide);
     });
   });
@@ -139,8 +141,10 @@ function abrirModal(tarjeta, disparador) {
   modalImagen.src = imagen.src;
   modalImagen.alt = imagen.alt;
 
-  document.getElementById("modalCategoria").textContent = tarjeta.dataset.categoria;
-  document.getElementById("modalTitulo").textContent = tarjeta.querySelector("h3").textContent;
+  document.getElementById("modalCategoria").textContent =
+    tarjeta.dataset.categoria;
+  document.getElementById("modalTitulo").textContent =
+    tarjeta.querySelector("h3").textContent;
   document.getElementById("modalDescripcion").textContent = tarjeta
     .querySelector(".cuerpo-curso p")
     .textContent.replace(/\s+/g, " ")
@@ -211,12 +215,19 @@ function validarTexto(campo, opciones) {
   const valor = campo.value.trim();
   if (valor === "") return opciones.vacio;
   if (opciones.min && valor.length < opciones.min) {
-    return "Debe tener al menos " + opciones.min + " caracteres (actualmente " + valor.length + ").";
+    return (
+      "Debe tener al menos " +
+      opciones.min +
+      " caracteres (actualmente " +
+      valor.length +
+      ")."
+    );
   }
   if (opciones.max && valor.length > opciones.max) {
     return "No puede superar los " + opciones.max + " caracteres.";
   }
-  if (opciones.patron && !opciones.patron.test(valor)) return opciones.msgPatron;
+  if (opciones.patron && !opciones.patron.test(valor))
+    return opciones.msgPatron;
   return "";
 }
 
@@ -233,14 +244,17 @@ const validar = {
   correo: function (campo) {
     const valor = campo.value.trim();
     if (valor === "") return "Ingresa tu correo electrónico.";
-    if (!PATRON.correo.test(valor)) return "Ingresa un correo válido (ej. U12345678@utp.edu.pe).";
+    if (!PATRON.correo.test(valor))
+      return "Ingresa un correo válido (ej. U12345678@utp.edu.pe).";
     return "";
   },
   celular: function (campo) {
     const valor = campo.value.trim();
     if (valor === "") return "Ingresa tu número de celular.";
-    if (!PATRON.soloDigitos.test(valor)) return "Solo se permiten dígitos numéricos.";
-    if (valor.length !== 9) return "El número debe tener exactamente 9 dígitos.";
+    if (!PATRON.soloDigitos.test(valor))
+      return "Solo se permiten dígitos numéricos.";
+    if (valor.length !== 9)
+      return "El número debe tener exactamente 9 dígitos.";
     return "";
   },
   seleccion: function (campo, mensaje) {
@@ -249,7 +263,10 @@ const validar = {
   password: function (campo) {
     const valor = campo.value;
     if (valor === "") return "Crea una contraseña.";
-    if (valor.length < MIN_PASSWORD) return "La contraseña debe tener al menos " + MIN_PASSWORD + " caracteres.";
+    if (valor.length < MIN_PASSWORD)
+      return (
+        "La contraseña debe tener al menos " + MIN_PASSWORD + " caracteres."
+      );
     if (!/[A-Z]/.test(valor)) return "Incluye al menos una letra mayúscula.";
     if (!/[a-z]/.test(valor)) return "Incluye al menos una letra minúscula.";
     if (!/[0-9]/.test(valor)) return "Incluye al menos un número.";
@@ -312,7 +329,9 @@ function validarTodo(formulario, reglas) {
 function activarValidacionEnVivo(formulario, reglas) {
   for (const id in reglas) {
     const elemento = document.getElementById(id);
-    const usaChange = elemento.tagName === "SELECT" || elemento.classList.contains("grupo-opciones");
+    const usaChange =
+      elemento.tagName === "SELECT" ||
+      elemento.classList.contains("grupo-opciones");
 
     if (usaChange) {
       elemento.addEventListener("change", function () {
@@ -334,21 +353,27 @@ function activarValidacionEnVivo(formulario, reglas) {
 }
 
 function limpiarValidacion(formulario) {
-  formulario.querySelectorAll(".campo, .grupo-opciones").forEach(function (elemento) {
-    quitarResultado(elemento);
-    delete elemento.dataset.tocado;
-  });
+  formulario
+    .querySelectorAll(".campo, .grupo-opciones")
+    .forEach(function (elemento) {
+      quitarResultado(elemento);
+      delete elemento.dataset.tocado;
+    });
 }
 
 function enfocarCampo(elemento) {
-  const objetivo = elemento.matches("input, select, textarea") ? elemento : elemento.querySelector("input");
+  const objetivo = elemento.matches("input, select, textarea")
+    ? elemento
+    : elemento.querySelector("input");
   objetivo.focus();
   objetivo.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 // Contador de caracteres para los <textarea> con maxlength
 function activarContador(textarea) {
-  const contador = textarea.closest(".grupo-formulario").querySelector(".contador");
+  const contador = textarea
+    .closest(".grupo-formulario")
+    .querySelector(".contador");
   if (!contador) return;
   const actualizar = function () {
     contador.textContent = textarea.value.length + " / " + textarea.maxLength;
@@ -371,9 +396,16 @@ function iniciarRegistro(formulario) {
   const contadorRegistros = document.getElementById("contadorRegistros");
   const listaVacia = document.getElementById("listaVacia");
   const botonLimpiar = document.getElementById("botonLimpiar");
+  const botonExportar = document.getElementById("botonExportar");
+  const botonEnviar = formulario.querySelector(".boton-enviar");
+  const avisoEdicion = document.getElementById("avisoEdicion");
+  const textoEdicion = document.getElementById("textoEdicion");
+  const botonCancelarEdicion = document.getElementById("botonCancelarEdicion");
 
-  // Arreglo que almacena temporalmente las inscripciones de la sesión
-  const registros = [];
+  // Arreglo con las inscripciones: se carga desde localStorage al abrir la página
+  // y se vuelve a guardar en cada cambio (ver js/inscripciones.js)
+  const registros = Inscripciones.cargar();
+  let idEdicion = null; // id de la inscripción que se edita (null = registro nuevo)
 
   // Reglas de validación: el orden coincide con el del formulario
   const reglas = {
@@ -385,9 +417,16 @@ function iniciarRegistro(formulario) {
       const regla = REGLAS_DOCUMENTO[tipoDocumento.value];
       const valor = campo.value.trim();
       if (valor === "") return "Ingresa tu " + regla.nombre + ".";
-      if (!PATRON.soloDigitos.test(valor)) return "Solo se permiten dígitos numéricos.";
+      if (!PATRON.soloDigitos.test(valor))
+        return "Solo se permiten dígitos numéricos.";
       if (valor.length !== regla.digitos) {
-        return "El " + regla.nombre + " debe tener exactamente " + regla.digitos + " dígitos.";
+        return (
+          "El " +
+          regla.nombre +
+          " debe tener exactamente " +
+          regla.digitos +
+          " dígitos."
+        );
       }
       return "";
     },
@@ -395,19 +434,24 @@ function iniciarRegistro(formulario) {
       return validarTexto(campo, {
         vacio: "Ingresa tu código UTP.",
         patron: PATRON.codigoUtp,
-        msgPatron: "Formato inválido: la letra U seguida de 8 dígitos (ej. U12345678).",
+        msgPatron:
+          "Formato inválido: la letra U seguida de 8 dígitos (ej. U12345678).",
       });
     },
     celular: validar.celular,
     email: validar.correo,
     grupoGenero: function () {
-      return formulario.querySelector('input[name="genero"]:checked') ? "" : "Selecciona una opción de género.";
+      return formulario.querySelector('input[name="genero"]:checked')
+        ? ""
+        : "Selecciona una opción de género.";
     },
     pais: function (campo) {
       return validar.seleccion(campo, "Selecciona tu país.");
     },
     grupoCursos: function () {
-      return formulario.querySelector('input[name="cursos"]:checked') ? "" : "Marca al menos un curso de tu interés.";
+      return formulario.querySelector('input[name="cursos"]:checked')
+        ? ""
+        : "Marca al menos un curso de tu interés.";
     },
     opinion: function (campo) {
       return validarTexto(campo, {
@@ -419,7 +463,8 @@ function iniciarRegistro(formulario) {
     password: validar.password,
     confirmarPassword: function (campo) {
       if (campo.value === "") return "Confirma tu contraseña.";
-      if (campo.value !== password.value) return "Las contraseñas no coinciden.";
+      if (campo.value !== password.value)
+        return "Las contraseñas no coinciden.";
       return "";
     },
   };
@@ -432,7 +477,8 @@ function iniciarRegistro(formulario) {
     numeroDocumento.setAttribute("minlength", regla.digitos);
     numeroDocumento.setAttribute("maxlength", regla.digitos);
     numeroDocumento.placeholder = regla.digitos + " dígitos";
-    ayudaDocumento.textContent = regla.nombre + ": exactamente " + regla.digitos + " dígitos numéricos.";
+    ayudaDocumento.textContent =
+      regla.nombre + ": exactamente " + regla.digitos + " dígitos numéricos.";
     numeroDocumento.value = ""; // se borra para escribir el número del documento elegido
     quitarResultado(numeroDocumento);
     delete numeroDocumento.dataset.tocado;
@@ -448,7 +494,10 @@ function iniciarRegistro(formulario) {
     if (/[0-9]/.test(valor)) puntaje++;
     if (/[^A-Za-z0-9]/.test(valor)) puntaje++;
 
-    let texto = "Usa mayúsculas, minúsculas y números (mínimo " + MIN_PASSWORD + " caracteres).";
+    let texto =
+      "Usa mayúsculas, minúsculas y números (mínimo " +
+      MIN_PASSWORD +
+      " caracteres).";
     let color = "transparent";
     if (valor !== "") {
       switch (puntaje) {
@@ -470,7 +519,8 @@ function iniciarRegistro(formulario) {
           color = "#16a34a";
       }
     }
-    barraFortaleza.style.width = (valor === "" ? 0 : Math.max(puntaje, 1) * 25) + "%";
+    barraFortaleza.style.width =
+      (valor === "" ? 0 : Math.max(puntaje, 1) * 25) + "%";
     barraFortaleza.style.backgroundColor = color;
     textoFortaleza.textContent = texto;
   }
@@ -481,6 +531,39 @@ function iniciarRegistro(formulario) {
       validarUno("confirmarPassword", reglas, formulario);
     }
   });
+
+  // --- Utilidades del CRUD: buscan por id y crean los botones de cada inscripción ---
+  function buscarPosicion(id) {
+    for (let i = 0; i < registros.length; i++) {
+      if (registros[i].id === id) return i;
+    }
+    return -1;
+  }
+
+  function crearBotonAccion(texto, accion, registro) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className =
+      "boton-accion" + (accion === "eliminar" ? " boton-accion-peligro" : "");
+    boton.textContent = texto;
+    boton.dataset.accion = accion;
+    boton.dataset.id = registro.id;
+    boton.setAttribute(
+      "aria-label",
+      texto + " la inscripción de " + registro.nombre,
+    );
+    return boton;
+  }
+
+  function crearAcciones(registro) {
+    const contenedor = document.createElement("div");
+    contenedor.className = "acciones-registro";
+    contenedor.append(
+      crearBotonAccion("Editar", "editar", registro),
+      crearBotonAccion("Eliminar", "eliminar", registro),
+    );
+    return contenedor;
+  }
 
   // --- Lista de inscripciones (recorre el arreglo y muestra resultados) ---
   function mostrarRegistros() {
@@ -494,39 +577,162 @@ function iniciarRegistro(formulario) {
       titulo.textContent = i + 1 + ". " + registro.nombre;
 
       const detalle = document.createElement("span");
-      detalle.textContent = registro.codigo + " · " + registro.cursos.join(", ") + " · " + registro.hora;
+      detalle.textContent =
+        registro.codigo +
+        " · " +
+        registro.cursos.join(", ") +
+        " · " +
+        registro.hora;
 
-      item.append(titulo, detalle);
+      item.append(titulo, detalle, crearAcciones(registro));
       listaRegistros.appendChild(item);
     }
     contadorRegistros.textContent = registros.length;
     listaVacia.style.display = registros.length === 0 ? "block" : "none";
     botonLimpiar.disabled = registros.length === 0;
+    botonExportar.disabled = registros.length === 0;
   }
 
   function construirRegistro() {
     const cursos = [];
-    formulario.querySelectorAll('input[name="cursos"]:checked').forEach(function (casilla) {
-      cursos.push(casilla.parentElement.textContent.trim());
-    });
+    formulario
+      .querySelectorAll('input[name="cursos"]:checked')
+      .forEach(function (casilla) {
+        cursos.push(casilla.parentElement.textContent.trim());
+      });
     return {
+      id: Inscripciones.generarId(),
       nombre: formulario.elements.nombre.value.trim(),
-      documento: REGLAS_DOCUMENTO[tipoDocumento.value].nombre + " " + numeroDocumento.value,
+      documento:
+        REGLAS_DOCUMENTO[tipoDocumento.value].nombre +
+        " " +
+        numeroDocumento.value,
+      tipoDocumento: tipoDocumento.value,
+      numeroDocumento: numeroDocumento.value.trim(),
       codigo: formulario.elements.codigo_utp.value.toUpperCase(),
+      celular: formulario.elements.celular.value.trim(),
       email: formulario.elements.email.value.trim(),
+      genero: formulario.querySelector('input[name="genero"]:checked').value,
+      pais: formulario.elements.pais.value,
+      opinion: formulario.elements.opinion.value.trim(),
       cursos: cursos,
-      hora: new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }),
+      hora: new Date().toLocaleTimeString("es-PE", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
       // La contraseña no se almacena: solo se usa para validar
     };
   }
 
   botonLimpiar.addEventListener("click", function () {
     if (registros.length === 0) return;
-    if (confirm("¿Deseas eliminar las " + registros.length + " inscripción(es) de esta sesión?")) {
+    if (
+      confirm(
+        "¿Deseas eliminar las " +
+          registros.length +
+          " inscripción(es) guardadas?",
+      )
+    ) {
       registros.length = 0;
+      Inscripciones.guardar(registros);
+      if (idEdicion !== null) cancelarEdicion(); // la inscripción editada ya no existe
       mostrarRegistros();
     }
   });
+
+  botonExportar.addEventListener("click", function () {
+    Inscripciones.exportarCsv(registros);
+  });
+
+  // --- CRUD: Editar (Update) y Eliminar (Delete) por delegación de eventos ---
+  listaRegistros.addEventListener("click", function (evento) {
+    const boton = evento.target.closest("button[data-accion]");
+    if (!boton) return;
+
+    const posicion = buscarPosicion(boton.dataset.id);
+    if (posicion === -1) return;
+
+    if (boton.dataset.accion === "editar") {
+      editarRegistro(registros[posicion]);
+    } else {
+      eliminarRegistro(posicion);
+    }
+  });
+
+  function eliminarRegistro(posicion) {
+    const registro = registros[posicion];
+    if (!confirm("¿Eliminar la inscripción de " + registro.nombre + "?"))
+      return;
+
+    registros.splice(posicion, 1);
+    Inscripciones.guardar(registros);
+    if (idEdicion === registro.id) cancelarEdicion();
+    mostrarRegistros();
+  }
+
+  // Carga la inscripción en el formulario: al enviar se actualiza en lugar de crear otra
+  function editarRegistro(registro) {
+    mensajeExito.classList.remove("visible");
+    limpiarValidacion(formulario);
+
+    formulario.elements.nombre.value = registro.nombre;
+    tipoDocumento.value = registro.tipoDocumento === "ce" ? "ce" : "dni";
+    actualizarDocumento(); // aplica las reglas del documento elegido (esto borra el número)
+    numeroDocumento.value = registro.numeroDocumento;
+    formulario.elements.codigo_utp.value = registro.codigo;
+    formulario.elements.celular.value = registro.celular;
+    formulario.elements.email.value = registro.email;
+    formulario.elements.pais.value = registro.pais;
+    formulario.elements.opinion.value = registro.opinion;
+
+    // La contraseña nunca se guarda: debe ingresarse de nuevo
+    password.value = "";
+    confirmarPassword.value = "";
+    actualizarFortaleza();
+
+    formulario
+      .querySelectorAll('input[name="genero"]')
+      .forEach(function (radio) {
+        radio.checked = radio.value === registro.genero;
+      });
+    formulario
+      .querySelectorAll('input[name="cursos"]')
+      .forEach(function (casilla) {
+        casilla.checked = registro.cursos.includes(
+          casilla.parentElement.textContent.trim(),
+        );
+      });
+    formulario.querySelectorAll("textarea[maxlength]").forEach(function (area) {
+      area.dispatchEvent(new Event("input")); // actualiza el contador de caracteres
+    });
+
+    idEdicion = registro.id;
+    textoEdicion.textContent =
+      "Editando la inscripción de " +
+      registro.nombre +
+      ". Por seguridad, vuelve a ingresar la contraseña.";
+    avisoEdicion.classList.add("visible");
+    botonEnviar.textContent = "Guardar cambios";
+    avisoEdicion.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function salirEdicion() {
+    idEdicion = null;
+    avisoEdicion.classList.remove("visible");
+    botonEnviar.textContent = "Enviar Registro";
+  }
+
+  function cancelarEdicion() {
+    salirEdicion();
+    formulario.reset();
+    actualizarFortaleza();
+    limpiarValidacion(formulario);
+    actualizarDocumento();
+    formulario.querySelectorAll("textarea[maxlength]").forEach(function (area) {
+      area.dispatchEvent(new Event("input"));
+    });
+  }
+  botonCancelarEdicion.addEventListener("click", cancelarEdicion);
 
   // --- Envío del formulario (submit) ---
   formulario.addEventListener("submit", function (evento) {
@@ -539,11 +745,25 @@ function iniciarRegistro(formulario) {
       return; // hay errores: no se registra nada
     }
 
-    if (!confirm("¿Confirmas el envío de tu registro?")) {
+    const mensajeConfirmacion =
+      idEdicion === null
+        ? "¿Confirmas el envío de tu registro?"
+        : "¿Confirmas los cambios de esta inscripción?";
+    if (!confirm(mensajeConfirmacion)) {
       return;
     }
 
-    registros.push(construirRegistro());
+    const registro = construirRegistro();
+    const posicion = idEdicion === null ? -1 : buscarPosicion(idEdicion);
+    if (posicion === -1) {
+      registros.push(registro); // Create
+    } else {
+      registro.id = idEdicion; // Update: conserva el id y la hora originales
+      registro.hora = registros[posicion].hora;
+      registros[posicion] = registro;
+    }
+    Inscripciones.guardar(registros);
+    salirEdicion();
     mostrarRegistros();
 
     formulario.reset();
@@ -602,7 +822,13 @@ function iniciarContacto(formulario) {
 
     const nombre = formulario.elements.nombre.value.trim();
     const asunto = formulario.elements.asunto.selectedOptions[0].textContent;
-    alert("Gracias, " + nombre + ". Tu mensaje sobre \"" + asunto + "\" fue enviado correctamente.");
+    alert(
+      "Gracias, " +
+        nombre +
+        '. Tu mensaje sobre "' +
+        asunto +
+        '" fue enviado correctamente.',
+    );
 
     formulario.reset();
     limpiarValidacion(formulario);
@@ -636,7 +862,9 @@ function aplicarFiltroTabla() {
   });
 
   resultadosTabla.textContent =
-    visibles === 0 ? "No se encontraron cursos con esos criterios." : "Mostrando " + visibles + " de " + filas.length + " cursos.";
+    visibles === 0
+      ? "No se encontraron cursos con esos criterios."
+      : "Mostrando " + visibles + " de " + filas.length + " cursos.";
 }
 
 if (buscadorTabla && filtroEstado && resultadosTabla) {
