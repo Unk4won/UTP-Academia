@@ -168,6 +168,34 @@
         </div>
       </section>
 
+      <!-----Resumen de inscripciones (lee lo guardado en localStorage por registro.html)----->
+      <section class="resumen">
+        <h2 class="titulo-seccion">Resumen de Inscripciones</h2>
+        <p class="resumen-intro">
+          Datos de las inscripciones guardadas en este navegador desde el
+          formulario de registro.
+        </p>
+        <div class="kpis">
+          <div class="kpi">
+            <span class="kpi-valor" id="kpiTotal">0</span>
+            <span class="kpi-etiqueta">Inscripciones registradas</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-valor" id="kpiTop">—</span>
+            <span class="kpi-etiqueta">Curso más solicitado</span>
+          </div>
+        </div>
+        <ul
+          class="grafico-barras"
+          id="graficoCursos"
+          aria-label="Inscripciones por curso"
+        ></ul>
+        <p class="lista-vacia" id="resumenVacio">
+          Aún no hay inscripciones.
+          <a href="registro.html" class="enlace-rojo">Registra la primera</a>.
+        </p>
+      </section>
+
       <!-----Llamada a la accion----->
       <section class="cta">
         <div class="cta-contenido">
@@ -217,12 +245,13 @@
       </div>
       <div class="pie-inferior">
         <p>
-          &copy; 2026 UTP Academia - Taller de Programación Web GRUPO 7. Todos
-          los derechos reservados.
+          &copy; 2026 UTP Academia - Taller de Programación Web Adriel Flores.
+          Todos los derechos reservados.
         </p>
       </div>
     </footer>
 
+    <script src="js/inscripciones.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>
