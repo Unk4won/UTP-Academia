@@ -66,12 +66,19 @@
             <h2>Formulario de Inscripción</h2>
 
             <!-----novalidate: las validaciones y mensajes los gestiona js/script.js----->
-            <form
-              id="formularioRegistro"
-              action="#"
-              method="POST"
-              novalidate
-            >
+            <form id="formularioRegistro" action="#" method="POST" novalidate>
+              <!-----Aviso del modo edición (lo muestra js/script.js al pulsar "Editar")----->
+              <div id="avisoEdicion" class="aviso-edicion" role="status">
+                <span id="textoEdicion"></span>
+                <button
+                  type="button"
+                  class="boton-accion"
+                  id="botonCancelarEdicion"
+                >
+                  Cancelar edición
+                </button>
+              </div>
+
               <div class="grupo-formulario">
                 <label for="nombre" class="etiqueta">Nombre Completo: </label>
                 <input
@@ -213,11 +220,7 @@
                 <label class="etiqueta">Género: </label>
                 <div class="grupo-opciones" id="grupoGenero">
                   <label class="opcion">
-                    <input
-                      type="radio"
-                      name="genero"
-                      value="masculino"
-                    />
+                    <input type="radio" name="genero" value="masculino" />
                     Masculino
                   </label>
                   <label class="opcion">
@@ -309,20 +312,36 @@
               Academia. :)
             </div>
 
-            <!-----Arreglo de inscripciones de la sesión (se llena con js/script.js)----->
+            <!-----Arreglo de inscripciones (lo llena js/script.js y lo guarda js/inscripciones.js)----->
             <div class="registros-sesion">
               <h3>
-                Inscripciones de esta sesión (<span id="contadorRegistros"
-                  >0</span
+                Inscripciones registradas (<span id="contadorRegistros">0</span
                 >)
               </h3>
+              <p class="texto-ayuda">
+                Se guardan en este navegador (localStorage): puedes editarlas,
+                eliminarlas o exportarlas.
+              </p>
               <ul class="lista-registros" id="listaRegistros"></ul>
               <p class="lista-vacia" id="listaVacia">
-                Aún no hay inscripciones registradas en esta sesión.
+                Aún no hay inscripciones registradas.
               </p>
-              <button type="button" class="boton boton-negro" id="botonLimpiar">
-                Limpiar lista
-              </button>
+              <div class="acciones-lista">
+                <button
+                  type="button"
+                  class="boton boton-negro"
+                  id="botonExportar"
+                >
+                  Exportar CSV
+                </button>
+                <button
+                  type="button"
+                  class="boton boton-negro"
+                  id="botonLimpiar"
+                >
+                  Limpiar lista
+                </button>
+              </div>
             </div>
           </div>
 
@@ -445,12 +464,13 @@
       </div>
       <div class="pie-inferior">
         <p>
-          &copy; 2026 UTP Academia - Taller de Programación Web GRUPO 7. Todos
+          &copy; 2026 UTP Academia - Taller de Programación Web Adriel Flores. Todos
           los derechos reservados.
         </p>
       </div>
     </footer>
 
+    <script src="js/inscripciones.js"></script>
     <script src="js/script.js"></script>
   </body>
 </html>
